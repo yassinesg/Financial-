@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Brand Colors - Dinkytown Inspired */
+  --color-brand-primary: #1E4D2B; /* Forest Green */
+  --color-brand-accent: #F6B919; /* Golden Yellow */
+  --color-brand-secondary: #2E7D32; /* Lighter Green */
+}
+
+:root {
+  --bg-base: #FDFDFB; /* Light Cream */
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F1F5F2; /* Very Light Green tint */
+  --bg-inset: #E8EDE9;
+  
+  --text-primary: #1E4D2B;
+  --text-secondary: #4A5D4E;
+  --text-muted: #7A8B7E;
+  --text-inverse: #FFFFFF;
+  
+  --border-subtle: #E2E8E0;
+  --border-default: #CEDAD1;
+}
+
+[data-theme="dark"] {
+  --bg-base: #020617;
+  --bg-surface: #0F172A;
+  --bg-muted: #1E293B;
+  --bg-inset: #334155;
+  
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
+  
+  --border-subtle: #1E293B;
+  --border-default: #334155;
+}
+
+@layer base {
+  * {
+    @apply border-[var(--border-subtle)];
+  }
+  
+  body {
+    @apply bg-[var(--bg-base)] text-[var(--text-primary)] font-sans transition-colors duration-300 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight font-bold;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-[1.5rem] shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_4px_6px_-2px_rgba(0,0,0,0.05)] transition-all duration-500 overflow-hidden;
+  }
+  
+  .glass-card:hover {
+    @apply shadow-[0_20px_50px_-12px_rgba(0,0,0,0.12)] border-brand-accent/20;
+  }
+
+  /* No Scrollbar Utility */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
